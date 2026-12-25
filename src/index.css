@@ -2,31 +2,125 @@ body{
   background-color: black;
   color: white;
 }
-body::-webkit-scrollbar{
-  display: none;
-}
-
 button{
   font-weight: bolder !important;
 }
 
-.hover_effect{
+/* Category buttons: wrap onto new lines when space runs out */
+.filter-bar{
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
-  position: relative;
-  width: 300px;
-  height: 310px;
+  gap: 0.75rem 2rem;
+  max-width: 1000px;
+  margin: 1rem auto;
+  padding: 0 1rem;
+}
+
+/* Movie cards: 2 per row on phones, up to 5 on large screens */
+.movie-grid{
+  --columns: 2;
+  --gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  max-width: 1300px;
+  margin: auto;
+  padding: 0 0.75rem;
+  text-align: center;
+}
+
+/* Loading, error, Load more and TMDB credit */
+.status{
+  text-align: center;
+  padding: 1rem;
+}
+
+.attribution{
+  text-align: center;
+  font-size: 0.75rem;
+  opacity: 0.7;
+  padding: 1rem 1rem 3rem;
+}
+
+.movie-card{
+  width: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+}
+
+.movie-card h5{
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.movie-card p{
+  font-size: 0.85rem;
+}
+
+.hover_effect{
+  width: 100%;
   overflow: hidden;
-  transition: 0.7s ease;
+  border: 1px solid yellow;
+  border-radius: 10px;
 }
 
 .hover_effect img{
+  display: block;
   width: 100%;
+  aspect-ratio: 5 / 7;
+  object-fit: cover;
   transition: transform 0.7s ease;
-  transform: translateZ(0);
 }
 
-.hover_effect:hover img{
-  transform: scale(1.1) translateZ(50px);
+/* Zoom only on devices with a mouse, so it doesn't stick after a tap */
+@media (hover: hover){
+  .hover_effect:hover img{
+    transform: scale(1.1);
+  }
+}
+
+/* Large phones */
+@media (min-width: 576px){
+  .movie-grid{
+    --columns: 3;
+    --gap: 1rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 768px){
+  .movie-card h5{
+    font-size: 1.15rem;
+  }
+
+  .movie-card p{
+    font-size: 1rem;
+  }
+}
+
+/* Small laptops and landscape tablets */
+@media (min-width: 992px){
+  .movie-grid{
+    --columns: 4;
+    --gap: 1.5rem;
+  }
+}
+
+/* Desktops */
+@media (min-width: 1200px){
+  .movie-grid{
+    --columns: 5;
+  }
+}
+
+/* Small phones: tighter buttons */
+@media (max-width: 575.98px){
+  .filter-bar{
+    gap: 0.5rem;
+  }
+
+  .filter-bar .btn{
+    padding: 0.3rem 0.7rem;
+    font-size: 0.85rem;
+  }
 }
